@@ -175,6 +175,9 @@ class MySQLSchemaManager extends AbstractSchemaManager
                 if (isset($tableColumn['numeric_scale'])) {
                     $scale = (int) $tableColumn['numeric_scale'];
                 }
+                elseif($this->platform instanceof MariaDBPlatform) {
+                    $precision = null;
+                }
 
                 break;
         }
